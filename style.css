@@ -1,0 +1,119 @@
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{min-height:100vh;background:#2b1538 radial-gradient(circle at 50% 0,#6b2a5b,#2b1538 65%) fixed;color:#fff6ee;font:16px 'DM Sans',sans-serif;text-align:center}
+h1,h2,figcaption{font-family:Caveat,cursive}
+h1{font-size:3.2rem;line-height:1}
+button{font:700 1rem 'DM Sans',sans-serif;cursor:pointer;border:0;border-radius:30px;padding:12px 24px;background:#ffc857;color:#2b1538}
+button:focus-visible{outline:3px solid #fff}
+#start,main{display:flex;flex-direction:column;align-items:center;gap:24px;padding:40px 16px}
+#start{min-height:100vh;justify-content:center}
+#envelope{position:relative;width:260px;height:170px;border-radius:8px;background:#f7a8b8;padding:0;overflow:hidden;animation:float 2.5s ease-in-out infinite}
+.flap{position:absolute;inset:0 0 40%;background:#e9788f;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:.6s}
+.seal{position:absolute;left:105px;top:70px;width:50px;height:50px;border-radius:50%;background:#b3204d;color:#fff;font-size:24px;line-height:50px}
+.open .flap{transform:scaleY(-1)}
+@keyframes float{50%{transform:translateY(-10px)}}
+dialog{margin:auto;border:0;background:none;text-align:center;width:min(320px,92vw);overflow:auto}
+dialog::backdrop{background:#160a1dee}
+.polaroid{background:#fff;color:#2b1538;padding:14px 14px 20px;margin-bottom:16px;animation:eject .9s ease-out}
+#picture{aspect-ratio:1;background:#f7d1da center/cover;display:grid;place-items:center;font-size:90px;animation:develop 2.5s}
+figcaption{font-size:1.5rem;padding-top:12px}
+@keyframes eject{from{transform:translateY(-70px) rotate(-6deg);opacity:0}}
+@keyframes develop{from{filter:brightness(2.5) blur(8px) sepia(1)}}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9}
+#flash.on{animation:flash .5s}
+@keyframes flash{from{opacity:1}}
+#finale{position:fixed;inset:0;background:#170a24;display:grid;place-items:center;padding:20px}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+#finale div{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+#finale h1,#finale p,#answer{width:100%}
+#no{transition:transform .2s;background:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* polish */
+body{background:#1d0f27 radial-gradient(ellipse at 50% -10%,#5a2450,#1d0f27 60%) fixed;line-height:1.5}
+h1{font:600 2.3rem/1.15 Fraunces,serif;text-wrap:balance}
+button{box-shadow:0 8px 20px #0006;transition:transform .15s}
+#main:not([hidden]),#start{animation:enter .7s ease-out}
+@keyframes enter{from{opacity:0}}
+#envelope{animation:float 3s ease-in-out infinite;box-shadow:0 24px 40px #0008}
+#envelope::after{content:"";position:absolute;inset:40% 0 0;background:#f08fa3;clip-path:polygon(0 100%,50% 0,100% 100%)}
+.flap{z-index:1}.seal{z-index:2;box-shadow:inset 0 0 0 4px #ffffff33}
+.polaroid{border-radius:3px;box-shadow:0 24px 50px #000a}
+#mute{position:fixed;top:14px;right:14px;z-index:8;width:44px;height:44px;padding:0;background:#ffffff22;color:#fff}
+#mute.off{opacity:.45;text-decoration:line-through}
+
+/* camera */
+.newyear{font:600 1.4rem Fraunces,serif;color:#ffc857}
+.camera{position:relative;padding:8px 4px 10px;background:#ffffff0f;border:1px solid #ffffff2e;border-radius:18px;color:#fff}
+.cam{position:relative;display:block;animation:bob 3s ease-in-out infinite}
+.camera:nth-child(even) .cam{animation-delay:-1.5s}
+.cam img{display:block;width:100%;filter:drop-shadow(0 10px 10px #0009)}
+/* lens glint: move with left/top */
+.cam::after{content:"";position:absolute;left:50%;top:62%;width:14px;height:14px;margin:-10px 0 0 -10px;border-radius:50%;background:radial-gradient(#fff,#fff0 70%);animation:glint 2.4s ease-in-out infinite}
+.camera b{display:block;margin-top:6px}
+.camera.done{border-color:#ffc857}
+.camera.done b::after{content:" ♥";color:#ff7d9c}
+.camera.snapping .cam{animation:snap .6s}
+@keyframes bob{50%{transform:translateY(-7px) rotate(-3deg)}}
+@keyframes glint{0%,60%,100%{opacity:0;transform:scale(.3)}80%{opacity:1;transform:scale(1.6)}}
+@keyframes snap{30%{transform:scale(.85)}55%{transform:scale(1.15) rotate(4deg);filter:brightness(1.8)}}
+
+/* letters */
+dialog{max-height:94dvh;width:min(360px,92vw)}
+figcaption{font:1rem/1.6 'DM Sans',sans-serif}
+figcaption h2{font:700 2rem/1.2 Caveat,cursive;margin-bottom:6px}
+#picture{max-height:42dvh;width:100%}
+/* tablet */
+@media(min-width:700px){
+h1{font-size:3.2rem}
+.cameras{max-width:640px;gap:28px}
+dialog{width:440px}
+#envelope{zoom:1.3}
+#finale p{font-size:1.3rem;max-width:560px}
+}
+/* laptop / Windows */
+@media(min-width:1024px){
+.cameras{grid-template-columns:repeat(4,1fr);max-width:960px}
+}
+/* wide or sideways screens: photo beside letter */
+@media(min-width:700px) and (orientation:landscape),(orientation:landscape) and (max-height:500px){
+dialog{width:min(780px,94vw)}
+.polaroid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;text-align:left}
+#picture{max-height:70dvh}
+}
+
+/* yes / no */
+#finale{overflow:hidden}
+#yes,#no{z-index:2}
+#finale #answer,#finale #strip{width:100%}
+#finale #strip{flex-wrap:nowrap;gap:8px;max-width:640px}
+#strip>*{flex:1;min-width:0;max-width:150px;aspect-ratio:3/4;object-fit:cover;background:#f7d1da;border:5px solid #fff;border-bottom-width:18px;display:grid;place-items:center;font-size:2rem;animation:eject .8s backwards}
+#strip>:nth-child(odd){rotate:-4deg}
+#strip>:nth-child(even){rotate:4deg}
+.heart{position:absolute;top:-40px;font-style:normal;font-size:24px;pointer-events:none;animation:fall 4s linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+
+/* fit the last screen on mobile */
+#finale { overflow: hidden auto; }
+#sky, .heart { position: fixed; }
+#finale:has(#yes[hidden]) p { display: none; }
+
+@media (max-width: 600px) {
+  #finale { padding: 16px 12px; }
+  #finale h1 { font-size: 2rem; }
+  #strip > * { border-width: 3px 3px 10px; }
+}
+
+/* keep last screen inside the phone */
+#finale { grid-template-columns: minmax(0, 1fr); }
+#finale > div { width: 100%; min-width: 0; }
+
+@media (max-width: 600px) {
+  #finale #strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    max-width: 300px;
+  }
+  #strip > * { width: 100%; max-width: none; height: auto; }
+}
